@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayush Raj, backend developer</title>
+<meta name="claude:search" content="Interactive portfolio of Ayush Raj, a backend developer. Visitors send sample API requests to read about him and try browser simulations of webhook, wallet, clinic booking and name matching logic.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* layout: intro + API console, then experience, live playgrounds, skills, contact */
+:root{--bg:#f3f6f8;--card:#fff;--fg:#14222e;--mute:#566776;--line:#d5dfe6;--acc:#0b6e8a;--on:#fff;--ok:#1d7a45;--bad:#b3362c;--term:#0f1d29;--tfg:#d6e8f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161d;--card:#16222c;--fg:#e6eef3;--mute:#96a9b8;--line:#2a3b48;--acc:#5cc4e0;--on:#06212b;--ok:#6fd39a;--bad:#ff8d82;--term:#081119;--tfg:#cfe3ee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e161d;--card:#16222c;--fg:#e6eef3;--mute:#96a9b8;--line:#2a3b48;--acc:#5cc4e0;--on:#06212b;--ok:#6fd39a;--bad:#ff8d82;--term:#081119;--tfg:#cfe3ee;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3.6rem)}h2{font-size:1.5rem;margin:48px 0 14px}
+p{margin:8px 0;max-width:65ch}.mute{color:var(--mute)}
+a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+button.go,button[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+pre,.log{background:var(--term);color:var(--tfg);font:13px/1.6 'JetBrains Mono',monospace;border-radius:8px;padding:14px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{min-height:190px}.log{min-height:110px}
+.mono{font-family:'JetBrains Mono',monospace}
+.tag{border:1px solid var(--line);border-radius:4px;padding:2px 9px;font-size:13px}
+#score{font:700 2rem 'Space Grotesk',sans-serif}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.nav a{text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:5px 12px}
+.nav a[aria-current]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:24px}
+a.tile{display:block;text-decoration:none;color:var(--fg);transition:transform .15s,border-color .15s}
+a.tile:hover{transform:translateY(-3px);border-color:var(--acc)}
+.page{animation:in .25s ease-out}@keyframes in{from{transform:translateY(10px)}}
+.stack{display:grid;gap:14px}
+@media(prefers-reduced-motion:reduce){.page{animation:none}a.tile{transition:none}}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0}
+.node{flex:1 1 110px;text-align:center;border:2px solid var(--line);border-radius:12px;padding:12px 6px;background:var(--card);transition:.3s}
+.node b{display:block;font-size:30px;line-height:1.3}.node small{color:var(--mute)}
+.node.on{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 30%,transparent)}
+.wire{flex:0 0 28px;height:4px;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,transparent 8px 14px);animation:run .6s linear infinite}
+@keyframes run{to{background-position:14px 0}}
+@media(max-width:600px){.flow{flex-direction:column}.node{flex:none;width:100%}.wire{width:4px;height:22px;flex:none;background:var(--acc);animation:none}}
+.ring circle{fill:none;stroke-width:12}.ring .v{transition:stroke-dashoffset 1s;animation:draw 1.2s ease-out}
+@keyframes draw{from{stroke-dashoffset:314}}
+.ico{font-size:42px;line-height:1.2}
+.time{border-left:4px solid var(--acc);margin-left:10px;padding-left:22px;display:grid;gap:18px}
+.time>div{position:relative}.time>div::before{content:"";position:absolute;left:-32px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--acc)}
+.bar{height:22px;border-radius:6px;background:var(--acc);animation:grow 1s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}
+.map{width:100%;max-width:560px;display:block;margin:auto}.map g{cursor:pointer}.map text{font:600 11.5px Inter,sans-serif;fill:var(--fg);text-anchor:middle}
+@media(prefers-reduced-motion:reduce){.wire,.ring .v,.bar{animation:none}}
+</style>
+<style>body{margin:0}*{box-sizing:border-box}</style>
+</head>
+<body>
+<main id="root">Loading portfolio…</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect}=React, html=htm.bind(React.createElement);
+const PAGES={about:["About me","Who I am and what I want to work on"],experience:["Experience","My internship at Vivriti Capital"],projects:["Projects","Try the backend logic yourself"],skills:["Skills","Click a skill to see where it comes from"],contact:["Contact","Email, GitHub and LinkedIn"]};
+const Card=({t,children})=>html`<div className="card"><h3>${t}</h3>${children}</div>`;
+
+const Flow=({steps,on})=>html`<div className="flow">${steps.map((n,i)=>html`<${React.Fragment} key=${i}>${i?html`<div className="wire"></div>`:null}<div className=${"node"+(on===i?" on":"")}><b>${n[0]}</b>${n[1]}<br/><small>${n[2]||""}</small></div><//>`)}</div>`;
+function useStep(n){const[i,set]=useState(0);useEffect(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const t=setInterval(()=>set(x=>(x+1)%n),900);return()=>clearInterval(t)},[n]);return i}
+function Live({steps}){return html`<${Flow} steps=${steps} on=${useStep(steps.length)}/>`}
+const Ring=({v,label})=>html`<div className="card" style=${{textAlign:"center"}}><svg className="ring" viewBox="0 0 120 120" width="150" role="img" aria-label=${v+"% "+label}><circle cx="60" cy="60" r="50" stroke="var(--line)"/><circle className="v" cx="60" cy="60" r="50" stroke="var(--acc)" strokeLinecap="round" strokeDasharray="314" strokeDashoffset=${314*(1-v/100)} transform="rotate(-90 60 60)"/><text x="60" y="68" textAnchor="middle" fill="var(--fg)" fontSize="24" fontWeight="700">${v}%</text></svg><p style=${{margin:"0 auto"}}>${label}</p></div>`;
+function About(){return html`<div>
+<${Live} steps=${[["👨‍💻","Me","Ayush Raj"],["⚙️","Build","Java, Spring Boot"],["🧩","Design","Microservices"],["🎯","Goal","Backend role"]]}/>
+<h2>My journey</h2><div className="time">${[["🎓 2022","Started B.Tech CSE at NIT Jalandhar"],["💼 Feb to Jul 2026","Intern at Vivriti Capital"],["🏁 2026","Graduated, May 2026"]].map(x=>html`<div key=${x[0]}><h3>${x[0]}</h3><span className="mute">${x[1]}</span></div>`)}</div>
+<h2>Learning</h2><div className="tiles">${[["🍃","Spring Boot and Java","Udemy"],["🤖","Agentic AI","Udemy"],["📈","Machine Learning","Coursera"],["🏆","1500","Codeforces rating"]].map(x=>html`<div key=${x[1]} className="card" style=${{textAlign:"center"}}><div className="ico">${x[0]}</div><h3>${x[1]}</h3><span className="mute">${x[2]}</span></div>`)}</div></div>`}
+
+const WORK=[["🛵 Loan default model",[["🗂️","Loan data","Two-wheeler"],["🧮","Models","LogReg, XGBoost"],["⚠️","Output","Default risk"]]],
+["🪪 Name matching",[["🧱","Databricks","Client names"],["☁️","S3","Aadhaar files"],["📄","pdfplumber","Read text"],["🔍","Fuzzy match","Compare"]]],
+["📊 Credit bureau data",[["🏦","Bureau data","Nested"],["🔧","Flatten","Pipeline"],["🐼","pandas","DataFrames"],["✅","Compliance","Reports"]]]];
+function Experience(){const[i,set]=useState(0);return html`<div><p className="mute">Vivriti Capital, February to July 2026. Pick a project to see how the data flows.</p>
+<div className="row">${WORK.map((w,j)=>html`<button key=${j} aria-pressed=${i===j} onClick=${()=>set(j)}>${w[0]}</button>`)}</div>
+<${Live} key=${i} steps=${WORK[i][1]}/>
+${i===0?html`<${Ring} v=${78} label="model accuracy"/>`:null}
+${i===1?html`<div className="card"><p>Manual effort</p><small>Before</small><div className="bar" style=${{width:"100%",background:"var(--mute)"}}></div><small>After: 90% less</small><div className="bar" style=${{width:"10%"}}></div></div>`:null}</div>`}
+
+function useLog(start){const[l,set]=useState([]);return[html`<div className="log" aria-live="polite">${l.length?l.join("\n"):start}</div>`,m=>set(x=>[m,...x])]}
+function Webhook(){const[n,set]=useState(0),[view,log]=useLog("Waiting for an event.");return html`<div><${Live} steps=${[["📨","Sender"],["🛡️","Check ID"],["⚙️","Process once"]]}/><p>Send an event, then send it again. A safe receiver processes it only once.</p><div className="row">
+<button className="go" onClick=${()=>{set(n+1);log(`200  evt_${n+1} processed`)}}>Send new event</button><button onClick=${()=>log(n?`200  evt_${n} already seen, skipped`:"Send a new event first.")}>Redeliver last event</button></div>${view}</div>`}
+function Wallet(){const[bal,setBal]=useState(1000),[amt,setAmt]=useState(300),[last,setLast]=useState(null),[view,log]=useLog("No transactions yet.");
+const pay=()=>{const a=Number(amt);if(!(a>0))return log("400  enter an amount above 0");if(a>bal)return log(`422  insufficient funds for ₹${a}`);const id=last?last.id+1:1;setBal(bal-a);setLast({id,a});log(`201  txn_${id}: paid ₹${a}`)};
+return html`<div><${Live} steps=${[["👤","User"],["🔑","Request ID"],["💰","Balance"],["🧾","Ledger"]]}/><p>Balance: <b>₹${bal}</b>. Try overspending, or retry a payment.</p><div className="row"><label>Amount ₹ <input type="number" min="1" style=${{width:110}} value=${amt} onChange=${e=>setAmt(e.target.value)}/></label><button className="go" onClick=${pay}>Pay</button><button onClick=${()=>log(last?`200  txn_${last.id} already done, ₹${last.a} not charged twice`:"Make a payment first.")}>Retry last payment</button></div>${view}</div>`}
+function Clinic(){const[taken,set]=useState([]),[view,log]=useLog("All slots are free.");return html`<div><${Live} steps=${[["🧑","Patient"],["📅","Slot check"],["🩺","Confirmed"]]}/><p>Book a slot, then click it again to see a double booking rejected.</p><div className="row">${["10:00","10:30","11:00","11:30","12:00"].map(t=>html`<button key=${t} onClick=${()=>{if(taken.includes(t))return log(`409  ${t} is already booked`);set([...taken,t]);log(`201  appointment confirmed for ${t}`)}}>${t}${taken.includes(t)?" booked":""}</button>`)}</div>${view}</div>`}
+const norm=s=>s.toLowerCase().split(/\s+/).filter(Boolean).sort().join(" ");
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+function Match(){const[a,setA]=useState("Rahul Kumar Sharma"),[b,setB]=useState("SHARMA RAHUL KUMR"),x=norm(a),y=norm(b),s=x&&y?Math.round(100*(1-lev(x,y)/Math.max(x.length,y.length))):null;
+return html`<div><p>The idea behind my internship matching work, with made-up names. Edit either one.</p><div className="row"><input aria-label="Name in database" value=${a} onChange=${e=>setA(e.target.value)}/><input aria-label="Name on document" value=${b} onChange=${e=>setB(e.target.value)}/></div><p><span id="score">${s===null?"":s+"%"}</span> <span style=${{color:s>=85?"var(--ok)":"var(--bad)"}}>${s===null?"Enter both names.":s>=85?"match":"send for manual review"}</span></p></div>`}
+const DEMOS=[["Webhooks",Webhook],["Wallet",Wallet],["Clinic booking",Clinic],["Name matching",Match]];
+function Projects(){const[i,set]=useState(0);return html`<div><p className="mute">Browser simulations with made-up data. They illustrate the ideas and are not the production code.</p>
+<div className="row">${DEMOS.map((d,j)=>html`<button key=${j} aria-pressed=${i===j} onClick=${()=>set(j)}>${d[0]}</button>`)}</div>
+<div className="card" style=${{marginTop:14}}>${DEMOS.map((d,j)=>html`<div key=${j} hidden=${i!==j}><h3>${d[0]}</h3><${d[1]}/></div>`)}</div></div>`}
+
+const SK={"Java":"Spring Boot backend course on Udemy.","Spring Boot":"Backend with Spring Boot and Java course on Udemy.","Microservices":"I know how to build microservices.","C++":"One of my programming languages.","Machine learning":"Coursera course, and the loan default model at Vivriti Capital.","XGBoost":"Loan default model at Vivriti Capital.","pandas":"Credit bureau data pipeline at Vivriti Capital.","Databricks":"Name matching pipeline at Vivriti Capital.","Agentic AI":"Course on Udemy."};
+function Skills(){const[k,set]=useState("Java"),keys=Object.keys(SK);return html`<div><svg className="map" viewBox="0 0 560 460" role="group" aria-label="Skill map">
+${keys.map((x,i)=>{const t=i/keys.length*2*Math.PI-Math.PI/2,cx=280+205*Math.cos(t),cy=230+175*Math.sin(t),on=x===k,w=x.split(" ");return html`<g key=${x} tabIndex="0" role="button" aria-label=${x} aria-pressed=${on} onClick=${()=>set(x)} onKeyDown=${e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();set(x)}}}><line x1="280" y1="230" x2=${cx} y2=${cy} stroke=${on?"var(--acc)":"var(--line)"} strokeWidth=${on?4:2}/><circle cx=${cx} cy=${cy} r=${on?52:46} fill="var(--card)" stroke=${on?"var(--acc)":"var(--line)"} strokeWidth="3"/>${w.map((q,n)=>html`<text key=${n} x=${cx} y=${cy+5+(n-(w.length-1)/2)*15}>${q}</text>`)}</g>`})}
+<circle cx="280" cy="230" r="54" fill="var(--acc)"/><text x="280" y="236" style=${{fill:"var(--on)",fontSize:18}}>Ayush</text></svg>
+<div className="card" style=${{textAlign:"center"}}><h3>${k}</h3><p style=${{margin:"6px auto"}}>${SK[k]}</p></div></div>`}
+
+function Contact(){const mail="ayushr.cs.22@nitj.ac.in",[msg,set]=useState("Copy email");return html`<div className="stack"><${Card} t="Email"><p className="mono">${mail}</p><button onClick=${()=>{const no=()=>set("Select the address to copy");try{navigator.clipboard.writeText(mail).then(()=>set("Copied"),no)}catch(e){no()}}}>${msg}</button><//>
+<${Card} t="Profiles"><p><a href="https://github.com/ayush01792">GitHub</a> · <a href="https://www.linkedin.com/in/ayush-raj-93515a372">LinkedIn</a></p><//></div>`}
+
+const VIEW={about:About,experience:Experience,projects:Projects,skills:Skills,contact:Contact};
+const read=()=>{const h=location.hash.slice(1);return VIEW[h]?h:""};
+function App(){const[p,set]=useState(read);useEffect(()=>{const f=()=>{set(read());scrollTo(0,0)};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[]);
+if(!p)return html`<div className="page"><h1>Ayush Raj</h1><p>Backend developer in Bangalore. CSE, NIT Jalandhar, 2026.</p><${Live} steps=${[["🧑‍💼","Recruiter","clicks"],["🌐","API","routes"],["⚙️","Service","responds"],["🗄️","Portfolio","details"]]}/><p className="mute">Pick a section to open it.</p>
+<div className="tiles">${Object.entries(PAGES).map(([k,v])=>html`<a key=${k} className="card tile" href=${"#"+k}><div className="ico">${{about:"👨‍💻",experience:"💼",projects:"🚀",skills:"🧠",contact:"✉️"}[k]}</div><h3>${v[0]} →</h3><p className="mute">${v[1]}</p></a>`)}</div></div>`;
+const keys=Object.keys(PAGES),next=keys[(keys.indexOf(p)+1)%keys.length],V=VIEW[p];
+return html`<div><nav className="nav"><a href="#home">← Home</a>${keys.map(k=>html`<a key=${k} href=${"#"+k} aria-current=${k===p?"page":undefined}>${PAGES[k][0]}</a>`)}</nav>
+<div className="page" key=${p}><h1>${PAGES[p][0]}</h1><div style=${{marginTop:20}}><${V}/></div><p style=${{marginTop:28}}><a href=${"#"+next}>Next: ${PAGES[next][0]} →</a></p></div></div>`}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
